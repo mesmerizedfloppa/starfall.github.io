@@ -1,0 +1,280 @@
+/* ===== VARIABLES ===== */
+:root {
+    --bg1: #0a0a1a;
+    --bg2: #14143a;
+    --accent: #ffd700;
+    --accent2: #00d4ff;
+    --danger: #ff3355;
+    --text: #eee;
+    --text-dim: #889;
+    --radius: 14px;
+    --shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== RESET & BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(ellipse at center, var(--bg2) 0%, var(--bg1) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+}
+
+/* ===== WRAPPER ===== */
+.game-wrapper {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    max-width: 860px;
+    width: 100%;
+}
+
+/* ===== HEADER & HUD ===== */
+header { margin-bottom: 14px; }
+
+h1 {
+    font-size: 1.6rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.hud-label {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.hud-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#score { color: var(--accent); }
+#highScore { color: var(--accent2); }
+#level { color: #aaddff; }
+
+.lives-display {
+    display: flex;
+    gap: 4px;
+}
+
+.heart {
+    font-size: 1.3rem;
+    transition: all 0.3s;
+}
+.heart.active { color: var(--danger); text-shadow: 0 0 8px var(--danger); }
+.heart.lost { color: #333; text-shadow: none; }
+
+/* ===== CANVAS ===== */
+.canvas-wrapper {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+/* ===== OVERLAY ===== */
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    transition: opacity 0.3s;
+    z-index: 10;
+}
+
+.overlay.hidden { display: none; }
+
+.overlay-content {
+    text-align: center;
+    padding: 30px 24px;
+    max-width: 380px;
+    width: 90%;
+}
+
+.overlay-content h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.overlay-content p {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* ===== LEGEND ===== */
+.legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+}
+
+.legend-icon {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.legend-icon.star       { background: linear-gradient(135deg, #ffd700, #ffaa00); }
+.legend-icon.blue-star  { background: linear-gradient(135deg, #00d4ff, #0088ff); }
+.legend-icon.meteor     { background: linear-gradient(135deg, #ff3355, #cc0033); }
+.legend-icon.bonus      { background: linear-gradient(135deg, #ff66cc, #ff3399); }
+
+/* ===== BUTTONS ===== */
+.btn {
+    background: linear-gradient(135deg, var(--accent), #f0c000);
+    border: none;
+    color: #111;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+.btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* ===== HINTS ===== */
+.hint {
+    margin-top: 16px;
+    font-size: 0.78rem !important;
+}
+.key {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 0 8px;
+    font-family: monospace;
+    font-size: 0.8rem;
+}
+
+/* ===== GAME OVER ===== */
+.gameover-title {
+    background: linear-gradient(135deg, var(--danger), #ff8844) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+.final-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+}
+
+.final-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.final-label {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+}
+
+.final-value {
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 6px 0;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+    .game-wrapper { padding: 12px; }
+    h1 { font-size: 1.2rem; }
+    .hud { flex-wrap: wrap; padding: 6px 10px; }
+    .hud-value { font-size: 1rem; }
+    .heart { font-size: 1rem; }
+    .overlay-content { padding: 20px 16px; }
+    .overlay-content h2 { font-size: 1.5rem; }
+    .legend { grid-template-columns: 1fr; font-size: 0.75rem; }
+    .btn { padding: 10px 28px; font-size: 0.9rem; }
+    .hint { font-size: 0.7rem !important; }
+}

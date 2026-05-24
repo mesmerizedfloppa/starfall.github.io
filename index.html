@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starfall — казуальная игра на Canvas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <header>
+            <h1>✦ Starfall</h1>
+            <div class="hud">
+                <div class="hud-item">
+                    <span class="hud-label">СЧЁТ</span>
+                    <span class="hud-value" id="score">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">РЕКОРД</span>
+                    <span class="hud-value" id="highScore">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">УРОВЕНЬ</span>
+                    <span class="hud-value" id="level">1</span>
+                </div>
+                <div class="hud-item">
+                    <span class="hud-label">ЖИЗНИ</span>
+                    <div class="lives-display" id="livesDisplay">
+                        <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+
+            <div id="uiOverlay" class="overlay">
+                <div class="overlay-content" id="startScreen">
+                    <h2>✦ Starfall</h2>
+                    <p>Лови звёзды, избегай метеоритов<br>и ставь рекорды!</p>
+                    <div class="legend">
+                        <div class="legend-item"><span class="legend-icon star"></span> Звезда +10</div>
+                        <div class="legend-item"><span class="legend-icon blue-star"></span> Синяя звезда +25</div>
+                        <div class="legend-item"><span class="legend-icon bonus"></span> Бонус ❤ +1 жизнь</div>
+                        <div class="legend-item"><span class="legend-icon meteor"></span> Метеорит ☠ –1 жизнь</div>
+                    </div>
+                    <button class="btn" id="startBtn">ИГРАТЬ</button>
+                    <p class="hint"><span class="key">← →</span> или <span class="key">A D</span> — управление</p>
+                </div>
+
+                <div class="overlay-content hidden" id="gameOverScreen">
+                    <h2 class="gameover-title">ПОТУХЛО ✦</h2>
+                    <div class="final-stats">
+                        <div class="final-row"><span class="final-label">Счёт</span><span class="final-value" id="finalScore">0</span></div>
+                        <div class="final-row"><span class="final-label">Рекорд</span><span class="final-value" id="finalHighScore">0</span></div>
+                        <div class="final-row"><span class="final-label">Уровень</span><span class="final-value" id="finalLevel">1</span></div>
+                    </div>
+                    <button class="btn" id="restartBtn">ЕЩЁ РАЗ</button>
+                    <p class="hint">Попробуй побить свой рекорд!</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <span>← → / A D — движение</span>
+            <span>Пробел — пауза</span>
+        </footer>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
